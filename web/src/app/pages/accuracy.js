@@ -1,6 +1,6 @@
 // Accuracy: how well the app does on recorded videos.
 //   1. Rep counts: run videos through the brain and compare with the real number of reps.
-//   2. Form checks: compare the form rules and the trained classifier with the labels made in the Labeler.
+//   2. Form checks: compare the form rules (and a trained classifier, if one is added) with the labels made in the Labeler.
 import { startTracking, drawSkeleton, checkForm, loadClassifier } from "../../brain/index.js";
 import { getLabeledReps } from "../storage/db.js";
 import { confusionMatrix, countAccuracy } from "../components/metrics.js";
@@ -245,16 +245,12 @@ export function renderAccuracy(page) {
       const rules = labeled.map((r) => ({ truth: r.label, predicted: checkForm(r).length ? "bad" : "good" }));
       const withModel = labeled.filter((r) => classify(r));
       const model = withModel.map((r) => ({ truth: r.label, predicted: classify(r).label }));
+      // No model is shipped, so the classifier section only appears if one is added to web/public/models/.
       out.innerHTML =
         matrixHtml("Form rules", "Flagged = predicted bad. Depth and lean only; lockout isn't saved with labels.", "", confusionMatrix(rules)) +
-        matrixHtml(
-          "Trained classifier",
-          "Predicted from each rep's knee angle, lean, depth and time.",
-          "No trained model found. Run <code>python ml/train.py</code> once there are enough labeled reps.",
-          confusionMatrix(model)
-        ) +
         (withModel.length
-          ? `<p>The classifier was trained on these same reps if they're in <code>data/labels.csv</code>, so this overstates how it does on new people.
+          ? matrixHtml("Trained classifier", "Predicted from each rep's knee angle, lean, depth and time.", "", confusionMatrix(model)) +
+            `<p>The classifier was trained on these same reps if they're in <code>data/labels.csv</code>, so this overstates how it does on new people.
               The cross-person test in <code>python ml/train.py</code> is the fair number.</p>`
           : "");
     } catch (err) {

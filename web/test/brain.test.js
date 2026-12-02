@@ -26,9 +26,9 @@ test("lean exactly at the limit is fine, and unknown lockout is not a fault", ()
   assert.deepEqual(checkForm(rep()), []);
 });
 
-test("a knee bent to 100 degrees is deep enough even if the hip stays above the knee", () => {
-  assert.deepEqual(checkForm(rep({ hitDepth: false, minKneeAngle: 100 })), []);
-  assert.deepEqual(checkForm(rep({ hitDepth: false, minKneeAngle: 101 })), ["shallow"]);
+test("a knee bent to 90 degrees is deep enough even if the hip stays above the knee", () => {
+  assert.deepEqual(checkForm(rep({ hitDepth: false, minKneeAngle: 90 })), []);
+  assert.deepEqual(checkForm(rep({ hitDepth: false, minKneeAngle: 91 })), ["shallow"]);
 });
 
 // Drive the rep counter with a knee-angle curve, like the video pipeline does.

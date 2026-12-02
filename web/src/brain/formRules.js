@@ -7,7 +7,7 @@
 
 // Starting guesses. Tune them on real footage.
 export const THRESHOLDS = {
-  depthKneeAngle: 100, // a knee bent to this or less counts as deep enough
+  depthKneeAngle: 90, // a knee bent to this or less counts as deep enough
   maxTorsoLean: 45, // degrees from vertical
   maxBodyBend: 35, // degrees away from a straight shoulder-hip-ankle line
 };
