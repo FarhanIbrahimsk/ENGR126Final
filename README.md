@@ -38,6 +38,17 @@ npm run build   # production build into web/dist
 Pages: Live Set, Dashboard, History, Labeler (label recorded reps), Accuracy (rep-count and
 form-check accuracy on recorded videos). Add `?mock` to the URL to try the app without a camera.
 
+## Using it at the gym
+
+- Start set begins a 5-second countdown so you can walk back from the phone; reps started before "Go" don't count.
+- The screen stays on only while a set runs. The set ends by itself after 10 seconds with nobody in frame,
+  then the phone's normal auto-lock takes over.
+- The camera only works while the phone is unlocked (browsers stop it on the lock screen), so lock the phone
+  to the browser while it sits on the floor. Then nobody can get into the rest of the phone without your PIN:
+  - **Android:** Settings, Security, App pinning (turn on "Ask for PIN before unpinning"), then pin the browser
+    from the recent-apps screen.
+  - **iPhone:** Settings, Accessibility, Guided Access, set a passcode, then triple-click the side button in Safari.
+
 ## Deploy
 
 Pushes to `main` build and publish to GitHub Pages (`.github/workflows/deploy.yml`). One-time setup:

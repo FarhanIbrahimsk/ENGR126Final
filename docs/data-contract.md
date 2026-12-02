@@ -57,7 +57,7 @@ to score saved labeled reps; the app doesn't need them to track a set.
 | `maxBodyBend` | number | Pushup only. Furthest shoulder-hip-ankle got from a straight line, degrees |
 | `hitDepth` | boolean | Squat: hip went below knee. Pushup: elbow bent to 110° or less |
 | `ruleFlags` | string[] | Any of `"shallow"`, `"excessive_lean"`, `"body_bend"`, `"no_lockout"`. Empty = clean rep |
-| `classifier` | object or `null` | `{ label: "good" \| "bad", confidence: 0.5 to 1 }`. `null` if there is no trained model yet |
+| `classifier` | object or `null` | `{ label: "good" \| "bad", confidence: 0.5 to 1 }`. `null` when there is no trained model, which is the case in the final build |
 
 Movements shorter than 0.5s, or with torso lean over 75°, are not reps (walking, setting up the phone).
 The brain drops them, so `onRep` never sees them.
@@ -71,7 +71,7 @@ Rule flags (`web/src/brain/formRules.js`):
 
 | Flag | Raised when |
 |---|---|
-| `shallow` | squat: the hip never went below the knee (`hitDepth` is false) **and** `minKneeAngle` is over 100°. Pushup: `hitDepth` is false |
+| `shallow` | squat: the hip never went below the knee (`hitDepth` is false) **and** `minKneeAngle` is over 90°. Pushup: `hitDepth` is false |
 | `body_bend` | pushup only: `maxBodyBend` is over 35° (hips sagging or piked) |
 | `excessive_lean` | `maxTorsoLean` is over 45° (a starting guess; tune on real footage) |
 | `no_lockout` | the lifter went back down without standing up. Not raised for the last rep of a video that ends mid-rep, since there's no way to tell |

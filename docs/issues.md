@@ -22,17 +22,16 @@ Mirror of the GitHub Issues. Labels: `brain` (Farhan), `app` (Jacob), `shared` (
 ## Week 3 — Nov 9 to Nov 15
 - [x] `brain` Form rules: depth, lean, lockout (`formRules.js`)
 - [x] `app` Dashboard v1: set summary, per-rep flags
-- [ ] `shared` Recording session #1 — see `docs/recording-guide.md`
+- [ ] `shared` Record a small test set — see `docs/recording-guide.md`
 
 ## Week 4 — Nov 16 to Nov 22
 - [x] `app` Labeling page: upload video, label reps good/bad + fault, export
-- [ ] `ml` Label session #1 videos, build dataset
-- [ ] `ml` Train classifier v1 + cross-person test — `python ml/train.py` is ready, waits on labeled reps
+- [ ] `ml` Label the test-set squat reps in the Labeler (for the form-rule confusion matrix)
+- [x] `ml` ~~Train classifier v1 + cross-person test~~ — dropped: form checks use the rules only. `ml/train.py` and the loader stay in the repo, untrained
 - [x] `app` History view + progress charts
-- [ ] `shared` Recording session #2
 
 ## Week 5 — Nov 23 to Nov 29 (Thanksgiving, keep it light)
-- [x] `brain` Run classifier in browser (`classifier.js`) — code done and tested with an invented model; needs a real one
+- [x] `brain` Run classifier in browser (`classifier.js`) — code done and tested with an invented model; no real model, since training was dropped
 - [x] `app` Show classifier results in UI, mobile layout fixes
 - [ ] `shared` Accuracy testing: rep counts vs. video, confusion matrix — Accuracy page is built, waits on footage
 - [x] `brain` Drop false reps (under 0.5s, or over 75° lean, e.g. walking back from the phone); loosen squat depth
@@ -43,6 +42,8 @@ Mirror of the GitHub Issues. Labels: `brain` (Farhan), `app` (Jacob), `shared` (
 
 ## Week 6 — Nov 30 to Dec 4
 - [ ] `shared` Buffer + bug fixes
+- [x] `app` Gym use: 5-second start countdown, screen kept on during a set, auto-stop after 10s out of frame, last exercise and weight remembered, README note on app pinning / Guided Access
+- [ ] `shared` Try the countdown, auto-stop and screen-on on a real phone
 - [ ] `shared` Retest the false-rep filter on a phone with squats
 - [x] `shared` Deploy — GitHub Pages, publishes on every push to `main`
 - [ ] `shared` Demo run-through + report — drafts in `docs/demo-script.md` and `docs/report-outline.md`

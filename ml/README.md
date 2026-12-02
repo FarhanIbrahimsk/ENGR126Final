@@ -1,5 +1,9 @@
 # ml/ — form classifier training (Farhan)
 
+> Not used in the final build. We decided not to record a training set, so no model was trained
+> and the app judges form with the rules in `web/src/brain/formRules.js`. Everything below still
+> works if someone records labeled reps later.
+
 Training only. Features come from the **browser brain** run in video-file mode, so training
 and live use compute angles the exact same way.
 
